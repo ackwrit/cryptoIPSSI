@@ -54,3 +54,16 @@ export async function getInfos(){
 
 
 //recuperer l'historique d'une crypto
+
+export async function gethistoric(id){
+    try{
+    const response = await axios(`${BASE_HISTORY}/coins/${id}/market_chart`,{params:paramsHistoric});
+    
+    return response.data;
+    }
+    catch(e){
+        console.log("erreur :",e)
+        return;
+    }
+
+}

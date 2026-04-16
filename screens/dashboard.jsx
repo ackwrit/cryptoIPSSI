@@ -3,6 +3,7 @@ import { ImageBackground, Text } from "react-native";
 import backgroundImage from "../assets/background.jpg";
 import { Home } from "./home";
 import { styleApp } from "../styles/app.styles";
+import { Navbar } from "../components/navbar";
 
 
 
@@ -12,6 +13,7 @@ export function Dashboard(){
         <ImageBackground source={backgroundImage} style={styleApp.image} imageStyle={{opacity:0.4}}>
             <Tab.Navigator initialRouteName="home" 
             screenOptions={{headerShown:false,animation:"fade"}}
+            tabBar={(props)=><Navbar {...props}/>}
             
             
             > 

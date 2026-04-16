@@ -1,9 +1,10 @@
 import FontAwesome from "@react-native-vector-icons/fontawesome";
 import { Text, TouchableOpacity, View } from "react-native";
+import { styleApp } from "../styles/app.styles";
 
 export function Navbar({state,navigation}){
     return (
-        <View>
+        <View style={styleApp.navbarstyle}>
             {state.routes.map((route,index)=>{
                 const isFocused = state.index === index;
                 let iconName;
@@ -11,7 +12,7 @@ export function Navbar({state,navigation}){
                 if(route.name === "favoris") iconName ="star";
                 if(route.name === "profil") iconName ="gear";
                  return (
-                    <TouchableOpacity
+                    <TouchableOpacity style={styleApp.navelement}
                     key={route.key}
                     onPress={()=> navigation.navigate(route.name)}>
                             <FontAwesome
@@ -22,7 +23,7 @@ export function Navbar({state,navigation}){
                             
                             
                             />
-                            <Text>
+                            <Text style={{color:(isFocused)?"blue":"black"}}> 
                                 {route.name === "home"?"cryptos"
                                 :route.name === "favoris"?"Mes Favoris"
                                 :"Profil"}

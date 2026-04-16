@@ -72,6 +72,26 @@ export const styleApp = StyleSheet.create({
         justifyContent :"space-evenly",
         width : "50%",
         alignItems :"center"
+    },
+    
+    navbarstyle : {
+        flexDirection :"row",
+        marginHorizontal : 20,
+        
+        justifyContent :"space-evenly",
+        alignItems :"center",
+        
+        backgroundColor :"white",
+        height : 50,
+        borderRadius : 15,
+        marginVertical : 10
+
+
+
+    },
+    navelement:{
+        justifyContent :"center",
+        alignItems :"center"
     }
 
     

@@ -3,6 +3,10 @@ import back from '../assets/background.jpg'
 import { styleApp } from "../styles/app.styles";
 import { MyComeBack } from "../components/MyComeBack";
 import FontAwesome from "@react-native-vector-icons/fontawesome";
+import { LineChart } from "react-native-gifted-charts";
+import { useEffect, useState } from "react";
+import { gethistoric } from "../services/apicrypto";
+import { Loading } from "./loading";
 
 export function Details({route}){
     const crypto = route.params.cryptoInfo;
@@ -15,6 +19,39 @@ export function Details({route}){
         minimumFractionDigits : 0,
         maximumFractionDigits : 2
     });
+    const [data,setdata] = useState([]);
+    const formatYLabel = (value)=>{
+        if(value <= 1000) return value; 
+        return `${value/1000} k`};
+
+    useEffect(()=>{
+        init();
+
+    },[])
+
+    async function init(){
+        const value = await gethistoric(crypto.id);
+        console.log("valeur value",value);
+        const resultat = value.market_caps.map((p)=>{
+            const price = Number(p[1]);
+            
+            
+            const jour = new Date(p[0]);
+            const label = jour.toLocaleDateString("fr-FR",{
+                day :"2-digit",
+                month :"2-digit",
+                hour :"2-digit",
+                minute :"2-digit"
+                
+            })
+            return {label : label, value :price}
+        })
+      
+        setdata(resultat);
+
+    }
+    if(!data) return <Loading/>
+
     return (
         <ImageBackground source={back} style={styleApp.image} imageStyle={{opacity:0.4}}>
             <MyComeBack titre="Details"/>
@@ -28,6 +65,44 @@ export function Details({route}){
                <Text style={{fontSize:20 ,color:(isPositif)?"green":"red"}}>{formatpercent} %</Text>
 
             </View>
+            <LineChart
+            key={data.length}
+            yAxisLabelSuffix=" €"
+            
+            yAxisLabelTexts={{
+                  fontSize : 10,
+                
+                marginLeft : 5
+
+            }}
+            yAxisLabelWidth={60}
+            initialSpacing={10}
+           
+            width={500}
+            height={400}
+            animationDuration={10000}
+            data={data}
+            hideDataPoints={true}
+            isAnimated ={true}
+            rotateLabel ={true}
+            
+            color1="purple"
+            formatYLabel={formatYLabel}
+            xAxisLabelTextStyle ={{
+                fontSize : 10,
+                width : 60,
+                marginLeft : 5
+            }}
+            
+            
+            curved ={true}
+            
+            
+            />
+
+
+            
+            
           
 
         
