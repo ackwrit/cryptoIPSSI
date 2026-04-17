@@ -7,6 +7,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { Details } from './screens/Detail';
 import { Dashboard } from './screens/dashboard';
+import { Favoris } from './screens/favoris';
 
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Stack.Screen name='home' component={Home}/>
         <Stack.Screen name='detail' component={Details}/>
         <Stack.Screen name='dashboard' component={Dashboard}/>
+        <Stack.Screen name ='favoris' component={Favoris}/>
 
 
 

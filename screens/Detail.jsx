@@ -4,9 +4,12 @@ import { styleApp } from "../styles/app.styles";
 import { MyComeBack } from "../components/MyComeBack";
 import FontAwesome from "@react-native-vector-icons/fontawesome";
 import { LineChart } from "react-native-gifted-charts";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { gethistoric } from "../services/apicrypto";
 import { Loading } from "./loading";
+import { MyButtonFavoris } from "../components/MyButtonfavoris";
+import { useFocusEffect } from "@react-navigation/native";
+import { appartenanceFavoris } from "../services/function";
 
 export function Details({route}){
     const crypto = route.params.cryptoInfo;
@@ -20,18 +23,35 @@ export function Details({route}){
         maximumFractionDigits : 2
     });
     const [data,setdata] = useState([]);
+    const [isexisted,setexisted] = useState(false);
     const formatYLabel = (value)=>{
         if(value <= 1000) return value; 
         return `${value/1000} k`};
 
-    useEffect(()=>{
-        init();
 
-    },[])
+        
+            useEffect(()=>{
+                const run = async ()=>{
+                init();
+                const value = await isReactContain();
+                
+                setexisted(value);
+                
+                };
+                run();
+
+            },[])
+    
+
+   
+  
+
+   
+   
 
     async function init(){
         const value = await gethistoric(crypto.id);
-        console.log("valeur value",value);
+       
         const resultat = value.market_caps.map((p)=>{
             const price = Number(p[1]);
             
@@ -48,13 +68,37 @@ export function Details({route}){
         })
       
         setdata(resultat);
+         
+            
+
+
+
+
+
+    }
+  
+
+
+    async function isReactContain(){
+        
+        const resultat = await appartenanceFavoris(crypto)
+        console.log("valeur de resultat is eExisted",resultat)
+        
+        
+        return resultat;
 
     }
     if(!data) return <Loading/>
 
     return (
         <ImageBackground source={back} style={styleApp.image} imageStyle={{opacity:0.4}}>
-            <MyComeBack titre="Details"/>
+            <View style={{flexDirection:"row", justifyContent:"space-between",alignItems:"center",paddingHorizontal:10}}>
+                <MyComeBack titre="Details"/>
+                <MyButtonFavoris crypto={crypto} isValue = {isexisted}/>
+
+            </View>
+            
+
             <View style={{alignItems:"center"}}>
                     <Text style={{fontSize :40,fontWeight:"bold",margin : 10}}>{crypto.name}</Text>
             <Image source={{uri:crypto.logo}} height={80} width={80} style={{margin:10}}/>
